@@ -50,10 +50,12 @@ public class UserController : ControllerBase
     public async Task<IActionResult> GetInfoByName(string query)
     {
         query = query.Normalize().ToUpper();
-        IEnumerable<User> users = _dbContext
+        IEnumerable<UserDisplayDTO> users = _dbContext
             .Users.Where(user => EF.Functions.Like(user.NormalizedUserName, $"%{query}%"))
-            .Take(25);
-        return Ok(users.Select(user => new UserDisplayDTO(user)));
+            .Include(u => u.ProfilePicture)
+            .Take(25)
+            .Select(user => new UserDisplayDTO(user));
+        return Ok(users);
     }
 
     [EnableRateLimiting(nameof(RateLimiters.ReallySlow))]
