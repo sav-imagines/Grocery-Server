@@ -1,6 +1,5 @@
 ﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using System.Text;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Grocery_Server.Services
@@ -11,9 +10,7 @@ namespace Grocery_Server.Services
         {
             List<Claim> claims = new List<Claim> { new Claim(ClaimTypes.NameIdentifier, user.Id) };
 
-            SymmetricSecurityKey key = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(configuration["Jwt:Key"]!)
-            );
+            SymmetricSecurityKey key = new SymmetricSecurityKey(JwtKeyService.Key);
             SigningCredentials creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
             DateTime expires = DateTime.UtcNow.AddDays(
                 Convert.ToDouble(configuration["Jwt:ExpireDays"])
