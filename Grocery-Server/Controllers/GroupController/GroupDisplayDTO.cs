@@ -1,7 +1,9 @@
+using System.Text.Json.Serialization;
 using Grocery_Server.Controllers.UserController;
 
 namespace Grocery_Server.Controllers.GroupController;
 
+[method: JsonConstructor]
 public record GroupDisplayDTO(
     Guid? Id,
     IEnumerable<UserDisplayDTO> Members,

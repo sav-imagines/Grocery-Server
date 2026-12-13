@@ -1,7 +1,6 @@
-﻿namespace Grocery_Server.Controllers.AuthController;
+﻿using System.Text.Json.Serialization;
 
-public record ChangePasswordDTO(string Pw, string NewPw)
-{
-    public string Password { get; set; } = Pw;
-    public string NewPassword { get; set; } = NewPw;
-}
+namespace Grocery_Server.Controllers.AuthController;
+
+[method: JsonConstructor]
+public record ChangePasswordDTO(string Password, string NewPassword);

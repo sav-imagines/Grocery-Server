@@ -1,5 +1,8 @@
-﻿namespace Grocery_Server.Controllers.RecipeController;
+﻿using System.Text.Json.Serialization;
 
+namespace Grocery_Server.Controllers.RecipeController;
+
+[method: JsonConstructor]
 public record NewRecipeDTO(
     string Name,
     string Description,

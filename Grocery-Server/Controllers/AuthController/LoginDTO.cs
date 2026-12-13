@@ -1,7 +1,6 @@
-﻿namespace Grocery_Server.Controllers.AuthController;
+﻿using System.Text.Json.Serialization;
 
-public record LoginDTO
-{
-    public required string UserName { get; set; }
-    public required string Password { get; set; }
-}
+namespace Grocery_Server.Controllers.AuthController;
+
+[method: JsonConstructor]
+public record LoginDTO(string UserName, string Password);

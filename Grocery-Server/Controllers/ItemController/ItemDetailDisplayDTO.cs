@@ -1,5 +1,8 @@
+using System.Text.Json.Serialization;
+
 namespace Grocery_Server.Controllers.ItemController;
 
+[method: JsonConstructor]
 public record ItemDetailDisplayDTO(
     Guid Id,
     string Name,

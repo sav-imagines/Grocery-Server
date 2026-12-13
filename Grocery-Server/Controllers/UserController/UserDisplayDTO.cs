@@ -1,5 +1,8 @@
+using System.Text.Json.Serialization;
+
 namespace Grocery_Server.Controllers.UserController;
 
+[method: JsonConstructor]
 public record UserDisplayDTO(
     string Id,
     string Name,

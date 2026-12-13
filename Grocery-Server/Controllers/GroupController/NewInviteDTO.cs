@@ -1,7 +1,9 @@
+using System.Text.Json.Serialization;
 using Grocery_Server.Models;
 
 namespace Grocery_Server.Controllers.GroupController;
 
+[method: JsonConstructor]
 public record NewInviteDTO(Guid GroupId, string UserId)
 {
     public NewInviteDTO(GroupInvite invite)

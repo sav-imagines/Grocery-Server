@@ -1,15 +1,6 @@
-﻿namespace Grocery_Server.Controllers.RequestController;
+﻿using System.Text.Json.Serialization;
 
-public record RequestedItemDTO
-{
-    public Guid ItemId { get; set; }
-    public string Name { get; set; }
-    public int Quantity { get; set; }
+namespace Grocery_Server.Controllers.RequestController;
 
-    public RequestedItemDTO(Guid itemId, string name, int quantity)
-    {
-        ItemId = itemId;
-        Name = name;
-        Quantity = quantity;
-    }
-}
+[method: JsonConstructor]
+public record RequestedItemDTO(Guid ItemId, string Name, int Quantity);

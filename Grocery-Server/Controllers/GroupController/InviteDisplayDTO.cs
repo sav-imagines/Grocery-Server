@@ -1,7 +1,9 @@
+using System.Text.Json.Serialization;
 using Grocery_Server.Models;
 
 namespace Grocery_Server.Controllers.GroupController;
 
+[method: JsonConstructor]
 public record InviteDisplayDTO(
     Guid GroupId,
     string UserId,

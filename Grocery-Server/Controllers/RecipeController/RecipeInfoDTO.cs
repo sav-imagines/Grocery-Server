@@ -1,7 +1,9 @@
-﻿using Grocery_Server.Models;
+﻿using System.Text.Json.Serialization;
+using Grocery_Server.Models;
 
 namespace Grocery_Server.Controllers.RecipeController;
 
+[method: JsonConstructor]
 public record RecipeInfoDTO(
     Guid Id,
     string Name,
