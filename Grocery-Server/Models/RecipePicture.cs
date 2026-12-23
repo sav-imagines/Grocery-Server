@@ -8,6 +8,7 @@ public class RecipePicture
     public Guid RecipeId { get; set; }
     public string FileName { get; set; }
 
+    [AllowNull]
     public virtual Recipe Recipe { get; set; }
 
     public RecipePicture(Guid id, Guid recipeId, string fileName)

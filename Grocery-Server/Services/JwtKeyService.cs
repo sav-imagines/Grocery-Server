@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 
 public static class JwtKeyService
 {
-    private static readonly string dirPath = "/etc/Grocery-Server/";
+    // private static readonly string dirPath = "/etc/Grocery-Server/";
     private static readonly string filePath = "/etc/Grocery-Server/jwtkey";
 
     public static byte[] Key
