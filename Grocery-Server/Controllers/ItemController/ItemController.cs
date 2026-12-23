@@ -14,7 +14,6 @@ namespace Grocery_Server.Controllers.ItemController;
 
 [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
 [Route("api/item")]
-[EnableRateLimiting(nameof(RateLimiters.Fast))]
 [RequireGroup]
 //TODO: re-evaluate rate limiters to allow for ReallyFast searches
 public class ItemController : ControllerBase
@@ -28,6 +27,7 @@ public class ItemController : ControllerBase
         _userManager = userManager;
     }
 
+    [EnableRateLimiting(nameof(RateLimiters.Fast))]
     [HttpPost]
     public async Task<IActionResult> CreateItem([FromBody] NewItemDTO itemDTO)
     {
@@ -63,6 +63,7 @@ public class ItemController : ControllerBase
         return Ok(group.CustomCategories.Select(category => new CategoryListDTO(category)));
     }
 
+    [EnableRateLimiting(nameof(RateLimiters.Fast))]
     [HttpGet("by-id")]
     public async Task<IActionResult> GetItemById([FromQuery] Guid id)
     {
@@ -77,6 +78,7 @@ public class ItemController : ControllerBase
         return Ok(new ItemDetailDisplayDTO(foundItem));
     }
 
+    [EnableRateLimiting(nameof(RateLimiters.Fast))]
     [HttpGet("by-category")]
     public async Task<IActionResult> GetItemsInCategory([FromQuery] Guid id)
     {
@@ -121,6 +123,7 @@ public class ItemController : ControllerBase
         return Ok();
     }
 
+    [EnableRateLimiting(nameof(RateLimiters.ReallyFast))]
     [HttpGet("search/{query}")]
     public async Task<IActionResult> SearchItem(string query)
     {

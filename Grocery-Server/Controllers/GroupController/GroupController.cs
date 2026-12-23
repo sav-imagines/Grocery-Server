@@ -62,7 +62,7 @@ public class GroupController : ControllerBase
         user.GroupId = group.Id;
         await _dbContext.SaveChangesAsync();
 
-        return Ok(group.GetString());
+        return Ok(group.Id);
     }
 
     [EnableRateLimiting(nameof(RateLimiters.Slow))]

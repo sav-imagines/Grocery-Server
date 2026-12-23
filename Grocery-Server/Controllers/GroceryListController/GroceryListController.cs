@@ -151,11 +151,13 @@ public class GroceryListController : ControllerBase
         return Ok();
     }
 
+    [NonAction]
     private async Task<User> GetCurrentUser()
     {
         return await _userManager.GetUserAsync(User) ?? throw new Exception("Should be impossible");
     }
 
+    [NonAction]
     private Group GetGroup(User user)
     {
         return user.Group ?? throw new Exception("Should never happen");

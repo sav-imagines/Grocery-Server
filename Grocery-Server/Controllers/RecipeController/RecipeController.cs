@@ -34,6 +34,7 @@ public class RecipeController : ControllerBase
         _imageStorageService = imageStorageService;
     }
 
+    [EnableRateLimiting(nameof(RateLimiters.Slow))]
     [HttpPost]
     public async Task<ActionResult> CreateRecipe([FromForm] NewRecipeDTO recipe)
     {
@@ -47,8 +48,7 @@ public class RecipeController : ControllerBase
                 return BadRequest("Recipes should contain items");
             else if (
                 maybeItems.Any(item =>
-                    item.ItemId.ToByteArray()
-                        .Equals(new Guid("{00000000-0000-0000-0000-000000000000}"))
+                    item.ItemId.Equals(new Guid("{00000000-0000-0000-0000-000000000000}"))
                 )
             )
                 return BadRequest("Malformed items JSON");

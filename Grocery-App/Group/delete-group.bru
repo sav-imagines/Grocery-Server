@@ -5,13 +5,13 @@ meta {
 }
 
 delete {
-  url: https://localhost:7020/api/group
+  url: {{base_url}}/api/group?id=c70a6261-693e-4c2d-9e3c-bb7f86a12bef
   body: none
   auth: bearer
 }
 
 params:query {
-  id: 5ed01185-efb2-4133-9351-a7b6d3eec32e
+  id: c70a6261-693e-4c2d-9e3c-bb7f86a12bef
 }
 
 auth:bearer {
@@ -20,4 +20,5 @@ auth:bearer {
 
 settings {
   encodeUrl: true
+  timeout: 0
 }
