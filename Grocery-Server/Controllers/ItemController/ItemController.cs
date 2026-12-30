@@ -118,7 +118,7 @@ public class ItemController : ControllerBase
         if (existingItem == null || existingItem.Category.GroupId != group.Id)
             return NotFound();
         _dbContext.GroceryItems.Remove(existingItem);
-        _dbContext.RemoveRange(_dbContext.GroceryListItems.Select(x => x.ItemId == id));
+        _dbContext.RemoveRange(_dbContext.GroceryListItems.Where(x => x.ItemId == id));
         await _dbContext.SaveChangesAsync();
         return Ok();
     }
